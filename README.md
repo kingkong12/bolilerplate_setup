@@ -20,6 +20,39 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Building with Claude Code
+
+This repo comes with Claude Code skills (`.claude/skills/`) and subagents (`.claude/agents/`). Run `/agents` to list the agents. Ask for one by name ("use the planner agent to…") or @-mention it (`@agent-planner`).
+
+Suggested workflow:
+
+```mermaid
+flowchart TD
+    problem["Problem statement"] --> planner["planner agent<br/>plan + build order"]
+    planner --> slice["Pick next slice"]
+    slice --> docs["nextjs-docs agent<br/>check API for this Next.js version"]
+    docs --> build["Build the slice<br/>skills: project-scaffold, api-endpoint, frontend-design"]
+    build --> verify["test-runner agent<br/>tsc + lint + tests + build"]
+    verify -->|fails| debugger["debugger agent / debugging skill"]
+    debugger --> verify
+    verify -->|passes| ui["ui-reviewer agent<br/>screenshots + console errors"]
+    ui --> review["code-reviewer agent"]
+    review --> more{"More slices?"}
+    more -->|yes| slice
+    more -->|no| finish["Docs + tests<br/>skills: readme-docs, test-writer, mermaid-diagrams"]
+```
+
+| Stage | Use |
+|---|---|
+| Plan | `planner` agent |
+| Look up Next.js APIs | `nextjs-docs` agent |
+| Build | `project-scaffold`, `api-endpoint`, `frontend-design` skills |
+| Verify | `test-runner` agent, `test-writer` skill |
+| Fix | `debugger` agent, `debugging` skill |
+| Check the UI | `ui-reviewer` agent, `webapp-testing` skill |
+| Review | `code-reviewer` agent |
+| Document | `readme-docs`, `mermaid-diagrams` skills |
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:
